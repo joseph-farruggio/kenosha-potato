@@ -1,0 +1,114 @@
+/* ============================================================
+   Kenosha Potato Project — design system
+   Warm, earthy, editorial. Color-coded by potato flesh/skin.
+   ============================================================ */
+:root {
+  /* palette */
+  --earth-900: #2b2620;
+  --earth-700: #4a4034;
+  --earth-500: #746753;
+  --earth-300: #b8a889;
+  --cream-100: #faf6ee;
+  --cream-200: #f2ead9;
+  --cream-300: #e7dcc4;
+  --paper: #fffdf8;
+
+  --green-700: #3d6b34;
+  --green-600: #4b7a3f;
+  --green-100: #e5efdd;
+
+  /* flesh/skin color codes */
+  --c-white: #ece1c4;
+  --c-white-ink: #8a7b57;
+  --c-yellow: #e8bf3f;
+  --c-yellow-ink: #8a6a13;
+  --c-red: #c0392b;
+  --c-red-ink: #96271b;
+  --c-blue: #46508f;
+  --c-blue-ink: #333c73;
+
+  --ink: var(--earth-900);
+  --ink-soft: var(--earth-500);
+  --line: #e2d7bf;
+  --shadow: 0 1px 2px rgba(60, 48, 28, 0.06), 0 6px 20px rgba(60, 48, 28, 0.08);
+  --shadow-sm: 0 1px 2px rgba(60, 48, 28, 0.08);
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --maxw: 1180px;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--cream-100);
+  line-height: 1.6;
+  font-size: 17px;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--green-700); text-decoration-color: color-mix(in srgb, var(--green-700) 35%, transparent); text-underline-offset: 2px; }
+a:hover { color: var(--green-600); }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15; color: var(--earth-900); letter-spacing: -0.01em; }
+
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
+.narrow { max-width: 760px; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--cream-100) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .bar { display: flex; align-items: center; gap: 20px; height: 66px; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 600; font-size: 1.16rem; color: var(--earth-900); text-decoration: none; }
+.brand .logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-sm); border: 1px solid var(--line); background: var(--paper); }
+.brand small { display: block; font-family: var(--sans); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.nav { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.nav a { font-size: 0.95rem; font-weight: 500; color: var(--earth-700); text-decoration: none; padding: 8px 12px; border-radius: 8px; }
+.nav a:hover, .nav a[aria-current="page"] { background: var(--cream-300); color: var(--earth-900); }
+
+/* ---------- footer ---------- */
+.site-footer { margin-top: 80px; border-top: 1px solid var(--line); background: var(--cream-200); }
+.site-footer .wrap { padding-block: 40px; display: grid; gap: 18px; }
+.site-footer p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+.site-footer a { font-weight: 500; }
+
+/* ---------- buttons / chips ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green-700); color: #fff; text-decoration: none;
+  padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.98rem;
+  box-shadow: var(--shadow-sm); transition: transform .12s ease, background .12s ease;
+}
+.btn:hover { background: var(--green-600); color: #fff; transform: translateY(-1px); }
+.btn.ghost { background: var(--paper); color: var(--earth-900); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--cream-200); }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em;
+  padding: 4px 10px; border-radius: 999px; background: var(--cream-300); color: var(--earth-700);
+  border: 1px solid transparent; white-space: nowrap;
+}
+.tag.heritage { background: #efe6d0; color: #7a5a1e; }
+.tag.tps { background: var(--green-100); color: var(--green-700); }
+
+/* flesh color dot + swatches */
+.dot { width: 13px; height: 13px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.dot.white { background: var(--c-white); }
+.dot.yellow { background: var(--c-yellow); }
+.dot.red { background: var(--c-red); }
+.dot.blue { background: var(--c-blue); }
+
+/* generic section heading */
+.eyebrow { font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 700; color: var(--green-700); margin: 0 0 10px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

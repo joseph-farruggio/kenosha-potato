@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+const { title, description, active } = Astro.props;
+const siteName = 'The Kenosha Potato Project';
+const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const desc = description ?? 'A living collection of rare and heirloom potato varieties grown in Southeastern Wisconsin — a field-grown germplasm catalog of 400+ cultivars.';
+const nav = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/catalog/', label: 'Variety Catalog', key: 'catalog' },
+  { href: '/growing-from-seed/', label: 'Growing from Seed', key: 'seed' },
+  { href: '/about/', label: 'About', key: 'about' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/images/logo.jpg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <img class="logo" src="/images/logo.jpg" alt="" width="40" height="40" />
+          <span>Kenosha Potato Project<small>Living heirloom collection</small></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>The Kenosha Potato Project</strong> — a living tuber germplasm collection in Southeastern Wisconsin, doubling the effort of Seed Savers Exchange to keep rare potato varieties alive, grown, and eaten.</p>
+        <p>Rebuilt from the historical catalog. Variety data &amp; photographs by Curzio. Learn about <a href="https://www.seedsavers.org/" rel="noopener">Seed Savers Exchange</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

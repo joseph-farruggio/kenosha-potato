@@ -1,0 +1,63 @@
+---
+import { COLORS, SEASON_LABEL, HERITAGE_LABEL, isSeedSetter } from '../lib/catalog.js';
+const { v } = Astro.props;
+const seed = isSeedSetter(v);
+const heritage = HERITAGE_LABEL(v.heritage);
+// data attributes power the client-side filtering on the catalog page
+const search = [v.name, ...(v.synonyms || [])].join(' ').toLowerCase();
+---
+<a
+  class="vcard"
+  href={`/varieties/${v.slug}/`}
+  data-name={v.name.toLowerCase()}
+  data-search={search}
+  data-color={v.color}
+  data-texture={v.texture || ''}
+  data-shape={v.shape || ''}
+  data-season={v.season || ''}
+  data-heritage={v.heritage ? '1' : '0'}
+  data-hs={v.highSet ? '1' : '0'}
+  data-seed={seed ? '1' : '0'}
+>
+  <div class="vcard-img">
+    {v.image ? (
+      <img src={`/images/varieties/${v.image}`} alt={`${v.name} potato`} loading="lazy" width="250" height="250" />
+    ) : (
+      <div class="noimg" aria-hidden="true"><span>{v.name.slice(0, 1)}</span></div>
+    )}
+    <span class={`dot ${v.color}`} title={COLORS[v.color]?.note}></span>
+  </div>
+  <div class="vcard-body">
+    <h3>{v.name}</h3>
+    <div class="vcard-meta">
+      {v.texture && <span class="mini">{v.texture}</span>}
+      {v.shape && <span class="mini">{v.shape}</span>}
+      {v.season && <span class="mini">{SEASON_LABEL[v.season]}</span>}
+    </div>
+    <div class="vcard-tags">
+      {heritage && <span class="tag heritage">{heritage}</span>}
+      {seed && <span class="tag tps">Sets seed</span>}
+    </div>
+  </div>
+</a>
+
+<style>
+  .vcard {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow-sm);
+    transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  }
+  .vcard:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--earth-300); }
+  .vcard-img { position: relative; aspect-ratio: 1 / 1; background: var(--cream-200); }
+  .vcard-img img { width: 100%; height: 100%; object-fit: cover; }
+  .vcard-img .dot { position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.25); }
+  .noimg { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, var(--cream-300), var(--cream-200)); }
+  .noimg span { font-family: var(--serif); font-size: 3rem; color: var(--earth-300); }
+  .vcard-body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 8px; }
+  .vcard-body h3 { margin: 0; font-size: 1.03rem; line-height: 1.2; }
+  .vcard-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini { font-size: 0.74rem; color: var(--ink-soft); text-transform: capitalize; background: var(--cream-200); padding: 2px 8px; border-radius: 6px; }
+  .vcard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .vcard-tags:empty { display: none; }
+</style>

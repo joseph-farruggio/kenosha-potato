@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import VarietyCard from '../components/VarietyCard.astro';
+import { ALL_VARIETIES, COLORS, STATS } from '../lib/catalog.js';
+---
+<Base title="Variety Catalog" active="catalog" description={`Browse and filter ${STATS.total} rare and heirloom potato varieties by flesh color, texture, shape, season, and heritage.`}>
+  <section class="catalog-head">
+    <div class="wrap">
+      <p class="eyebrow">The collection</p>
+      <h1>Variety Catalog</h1>
+      <p class="lede">{STATS.total} rare &amp; heirloom potato varieties — {STATS.landrace} landraces and dozens of pre-1920 heritage cultivars. Search by name or synonym, or filter by the traits that matter in your garden and kitchen.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="toolbar" id="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 21l-4.3-4.3M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg>
+        <input id="q" type="search" placeholder="Search 400+ varieties by name or synonym…" autocomplete="off" aria-label="Search varieties" />
+      </div>
+
+      <div class="filters">
+        <div class="fgroup" role="group" aria-label="Flesh / skin color">
+          {Object.entries(COLORS).map(([key, c]) => (
+            <button class="chip" data-filter="color" data-value={key} type="button">
+              <span class={`dot ${key}`}></span>{c.label}
+            </button>
+          ))}
+        </div>
+        <div class="fgroup" role="group" aria-label="Texture">
+          <button class="chip" data-filter="texture" data-value="waxy" type="button">Waxy</button>
+          <button class="chip" data-filter="texture" data-value="starchy" type="button">Starchy</button>
+        </div>
+        <div class="fgroup" role="group" aria-label="Shape">
+          <button class="chip" data-filter="shape" data-value="round" type="button">Round</button>
+          <button class="chip" data-filter="shape" data-value="long" type="button">Long</button>
+        </div>
+        <div class="fgroup" role="group" aria-label="Season">
+          <button class="chip" data-filter="season" data-value="early" type="button">Early</button>
+          <button class="chip" data-filter="season" data-value="late" type="button">Late</button>
+        </div>
+        <div class="fgroup" role="group" aria-label="Other">
+          <button class="chip" data-filter="heritage" data-value="1" type="button">Heritage / landrace</button>
+          <button class="chip" data-filter="seed" data-value="1" type="button">Sets true seed</button>
+        </div>
+        <button id="clear" class="chip clear" type="button" hidden>Clear all ✕</button>
+      </div>
+
+      <p class="count"><span id="count">{STATS.total}</span> varieties</p>
+    </div>
+
+    <div class="grid" id="grid">
+      {ALL_VARIETIES.map((v) => <VarietyCard v={v} />)}
+    </div>
+
+    <p class="noresults" id="noresults" hidden>No varieties match those filters. <button id="clear2" type="button">Clear filters</button></p>
+  </div>
+</Base>
+
+<style>
+  .catalog-head { background: linear-gradient(180deg, var(--cream-200), var(--cream-100)); border-bottom: 1px solid var(--line); padding: 40px 0 30px; }
+  .catalog-head h1 { font-size: clamp(2rem, 4vw, 2.9rem); margin: 0 0 10px; }
+  .lede { max-width: 680px; color: var(--earth-700); font-size: 1.08rem; margin: 0; }
+
+  .toolbar { position: sticky; top: 66px; z-index: 20; background: color-mix(in srgb, var(--cream-100) 92%, transparent); backdrop-filter: blur(8px); padding: 18px 0 14px; margin: 0 0 8px; border-bottom: 1px solid var(--line); }
+  .search { position: relative; display: flex; align-items: center; margin-bottom: 14px; }
+  .search svg { position: absolute; left: 15px; color: var(--ink-soft); }
+  .search input { width: 100%; font: inherit; padding: 13px 16px 13px 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow-sm); }
+  .search input:focus { outline: 2px solid var(--green-600); outline-offset: 1px; border-color: transparent; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fgroup { display: inline-flex; flex-wrap: wrap; gap: 6px; padding-right: 8px; margin-right: 2px; border-right: 1px solid var(--line); }
+  .fgroup:last-of-type { border-right: 0; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    font: inherit; font-size: 0.86rem; font-weight: 500;
+    padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--paper); color: var(--earth-700); transition: all .12s ease;
+  }
+  .chip:hover { border-color: var(--earth-300); }
+  .chip[aria-pressed="true"] { background: var(--green-700); color: #fff; border-color: var(--green-700); }
+  .chip[aria-pressed="true"] .dot { box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+  .chip.clear { color: var(--c-red); border-color: color-mix(in srgb, var(--c-red) 30%, var(--line)); }
+
+  .count { margin: 14px 0 0; color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
+  .count #count { color: var(--earth-900); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; padding-top: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; } }
+
+  .noresults { text-align: center; color: var(--ink-soft); padding: 60px 0; font-size: 1.05rem; }
+  .noresults button, #clear2 { font: inherit; color: var(--green-700); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+  .vcard.hidden { display: none; }
+</style>
+
+<script>
+  const grid = document.getElementById('grid');
+  const cards = Array.from(grid.querySelectorAll('.vcard'));
+  const q = document.getElementById('q');
+  const countEl = document.getElementById('count');
+  const noresults = document.getElementById('noresults');
+  const clearBtn = document.getElementById('clear');
+  const chips = Array.from(document.querySelectorAll('.chip[data-filter]'));
+
+  // active filters: filterType -> Set of values (OR within a type, AND across types)
+  const active = {};
+  chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    const types = Object.keys(active).filter((t) => active[t] && active[t].size);
+    let shown = 0;
+    for (const card of cards) {
+      let ok = true;
+      if (term && !card.dataset.search.includes(term)) ok = false;
+      if (ok) {
+        for (const t of types) {
+          const val = card.dataset[t];
+          if (!active[t].has(val)) { ok = false; break; }
+        }
+      }
+      card.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    }
+    countEl.textContent = shown;
+    noresults.hidden = shown !== 0;
+    const anyActive = term || types.length;
+    clearBtn.hidden = !anyActive;
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const { filter, value } = chip.dataset;
+      active[filter] = active[filter] || new Set();
+      if (active[filter].has(value)) { active[filter].delete(value); chip.setAttribute('aria-pressed', 'false'); }
+      else { active[filter].add(value); chip.setAttribute('aria-pressed', 'true'); }
+      apply();
+    });
+  });
+
+  function clearAll() {
+    q.value = '';
+    for (const k of Object.keys(active)) active[k] && active[k].clear();
+    chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+    apply();
+  }
+  clearBtn.addEventListener('click', clearAll);
+  document.getElementById('clear2')?.addEventListener('click', clearAll);
+  q.addEventListener('input', apply);
+
+  // support ?q= and ?color= deep links
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+  for (const [k, v] of params) {
+    const chip = document.querySelector(`.chip[data-filter="${k}"][data-value="${v}"]`);
+    if (chip) chip.click();
+  }
+  apply();
+</script>

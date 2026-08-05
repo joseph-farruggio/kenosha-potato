@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import { STATS, COLORS } from '../lib/catalog.js';
+---
+<Base
+  title="About the Project"
+  active="about"
+  description="What the Kenosha Potato Project is, why a living tuber collection matters, and how the catalog's traits — waxy/starchy, round/long, early/late, high-set — are defined."
+>
+  <article class="about">
+    <header class="about-hero">
+      <div class="wrap narrow">
+        <p class="eyebrow">About</p>
+        <h1>The Kenosha Potato Project</h1>
+        <p class="lede">A living tuber germplasm collection in Southeastern Wisconsin — an attempt to double the effort of Seed Savers Exchange and keep rare potato varieties alive, grown, and eaten.</p>
+      </div>
+    </header>
+
+    <div class="wrap narrow body">
+      <p>A few years ago I became a member of the Seed Savers Exchange, learned to save seed, and in 2008 became a listed member. The collection has grown toward 400+ potato varieties, with more than 300 in the garden in a given season. My personal focus is on colored varieties — white potatoes are kept only for the oldest heritage cultivars, a hundred years and older.</p>
+
+      <h2>What the project is for</h2>
+      <ul class="goals">
+        <li>Duplicate a collection of rare potato varieties as a <strong>living tuber germplasm collection</strong> in SE Wisconsin.</li>
+        <li>Find which varieties do best in local home gardens and in grow-bags — with special attention to rare colored cultivars, not the white varieties bred for chips and fries.</li>
+        <li>Test which varieties thrive in containers at higher soil temperatures — an increasingly relevant question as the climate warms.</li>
+        <li>Build a catalog of every variety grown locally, with its traits and best use in the kitchen.</li>
+      </ul>
+
+      <div class="pull">
+        <p>You can't just grow seed and deep-freeze it. That seed gives you a <em>new</em> variety — there's no way to know if it will resemble the mother. To survive, potato clones must be planted and harvested every year.</p>
+      </div>
+
+      <h2>How to read the catalog</h2>
+      <p>To keep things simple, each trait in the catalog is reduced to two options. None of this is laboratory science — it's the honest record of a gardener growing hundreds of varieties side by side.</p>
+
+      <div class="defs">
+        <div class="def">
+          <h3>Waxy vs. Starchy</h3>
+          <p>Waxy varieties hold less starch and keep their shape; starchy ones fall apart and are best for baking and mashing. The test here is unfussy: boil a potato for breakfast with the skin on, then press it with a fork — waxy resists, starchy collapses.</p>
+        </div>
+        <div class="def">
+          <h3>Round vs. Long</h3>
+          <p>Shape maps to kitchen use. Fingerlings and long tubers are the pick for baking and French fries; round tubers suit boiling and salads.</p>
+        </div>
+        <div class="def">
+          <h3>Early vs. Late</h3>
+          <p>Not the traditional early/mid/late split. Here "early" means the vines are <em>done</em> — dried down — by the end of August, so the tubers draw all their energy from the vine and store better. <strong>XX</strong> marks the exceptionally early or the very late.</p>
+        </div>
+        <div class="def">
+          <h3>High-Set (HS)</h3>
+          <p>Varieties that set their tubers high above the seed piece — the trait that makes a potato productive when grown "up" in a container or grow-bag.</p>
+        </div>
+      </div>
+
+      <h2>The color code</h2>
+      <p>Every variety is tagged by its dominant color. The project leans deliberately toward the colored varieties — dark-fleshed potatoes can carry far higher antioxidant levels than white ones.</p>
+      <div class="legend">
+        {Object.entries(COLORS).map(([key, c]) => (
+          <a class="leg" href={`/catalog/?color=${key}`}>
+            <span class={`dot ${key}`}></span>
+            <strong>{c.label}</strong>
+            <em>{c.note} · {STATS.byColor[key]}</em>
+          </a>
+        ))}
+      </div>
+
+      <aside class="callout">
+        <h2>Take part</h2>
+        <p>You don't need to be a Seed Savers Exchange member to grow varieties for the project — though membership is how true seed is ordered and shared. Growers across the USA, Canada and Europe cooperate through the project's network. Learn more at <a href="https://www.seedsavers.org/" rel="noopener">seedsavers.org</a>.</p>
+      </aside>
+
+      <p class="hist">This site is a modern rebuild of the project's historical catalog. All variety data, traits, and photographs come from that original record, compiled by Curzio.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .about-hero { background: linear-gradient(180deg, var(--cream-200), var(--cream-100)); border-bottom: 1px solid var(--line); padding: 50px 0 40px; }
+  .about-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 14px; }
+  .about-hero .lede { font-size: 1.2rem; color: var(--earth-700); margin: 0; }
+
+  .body { padding: 40px 0 20px; font-size: 1.13rem; color: var(--earth-700); }
+  .body p { margin: 0 0 20px; }
+  .body h2 { font-size: 1.6rem; color: var(--earth-900); margin: 40px 0 14px; }
+  .body em { font-style: italic; } .body strong { color: var(--earth-900); }
+
+  .goals { padding-left: 0; list-style: none; display: grid; gap: 12px; }
+  .goals li { position: relative; padding-left: 30px; }
+  .goals li::before { content: "🥔"; position: absolute; left: 0; top: 0; }
+
+  .pull { border-left: 3px solid var(--green-600); background: var(--paper); padding: 20px 24px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 30px 0; box-shadow: var(--shadow-sm); }
+  .pull p { font-family: var(--serif); font-size: 1.3rem; color: var(--earth-900); margin: 0; line-height: 1.4; }
+
+  .defs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0 10px; }
+  .def { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+  .def h3 { margin: 0 0 8px; font-size: 1.1rem; }
+  .def p { margin: 0; font-size: 1rem; }
+
+  .legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+  .leg { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--earth-900); }
+  .leg:hover { border-color: var(--earth-300); }
+  .leg em { font-style: normal; color: var(--ink-soft); font-size: 0.9rem; text-align: right; }
+
+  .callout { margin: 34px 0 20px; padding: 26px 28px; background: var(--earth-900); color: var(--cream-200); border-radius: var(--radius); }
+  .callout h2 { color: #fff; margin: 0 0 10px; font-size: 1.35rem; }
+  .callout p { margin: 0; color: color-mix(in srgb, var(--cream-200) 88%, transparent); }
+  .callout a { color: #fff; }
+  .hist { font-size: 0.98rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  @media (max-width: 640px) { .defs, .legend { grid-template-columns: 1fr; } }
+</style>

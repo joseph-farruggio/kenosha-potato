@@ -1,0 +1,19 @@
+{
+  "name": "kenosha-potato-project",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "The Kenosha Potato Project — a living collection catalog of rare & heirloom potato varieties",
+  "scripts": {
+    "extract": "node scripts/extract.mjs",
+    "images": "node scripts/download-images.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.16.18"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0"
+  }
+}

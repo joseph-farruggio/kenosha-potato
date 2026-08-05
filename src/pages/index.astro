@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import VarietyCard from '../components/VarietyCard.astro';
+import { ALL_VARIETIES, COLORS, STATS } from '../lib/catalog.js';
+
+const featuredNames = ['Alaska Red', 'All Blue', 'Russian Blue', 'Cranberry Red', 'German Butterball', 'Yukon Gold'];
+const featured = featuredNames
+  .map((n) => ALL_VARIETIES.find((v) => v.name === n))
+  .filter(Boolean);
+---
+<Base active="home">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">Southeastern Wisconsin · since 2008</p>
+        <h1>A living library of<br /><em>rare potatoes.</em></h1>
+        <p class="lede">The Kenosha Potato Project keeps a field-grown germplasm collection of {STATS.total}+ heirloom and landrace potato varieties alive — planted, harvested, tasted, and catalogued every single year. Because you can't just freeze a potato and keep it.</p>
+        <div class="cta">
+          <a class="btn" href="/catalog/">Explore the catalog →</a>
+          <a class="btn ghost" href="/growing-from-seed/">Growing from true seed</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>{STATS.total}</strong><span>varieties catalogued</span></div>
+        <div class="stat"><strong>{STATS.landrace}</strong><span>ancient landraces</span></div>
+        <div class="stat"><strong>{STATS.seedSetters}</strong><span>set true seed</span></div>
+        <div class="stat"><strong>{STATS.withPhoto}</strong><span>photographed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap colors">
+    <p class="eyebrow">Browse by color</p>
+    <h2>Four colors, hundreds of stories</h2>
+    <p class="section-lede">The collection focuses on colored varieties — white potatoes are kept only for the oldest heritage cultivars (a century or more). Pick a color to start exploring.</p>
+    <div class="color-grid">
+      {Object.entries(COLORS).map(([key, c]) => (
+        <a class={`color-card ${key}`} href={`/catalog/?color=${key}`}>
+          <span class={`dot ${key}`}></span>
+          <strong>{c.label}</strong>
+          <em>{STATS.byColor[key]} varieties</em>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap featured">
+    <div class="feat-head">
+      <div>
+        <p class="eyebrow">From the collection</p>
+        <h2>A few favorites</h2>
+      </div>
+      <a class="seeall" href="/catalog/">See all {STATS.total} →</a>
+    </div>
+    <div class="grid">
+      {featured.map((v) => <VarietyCard v={v} />)}
+    </div>
+  </section>
+
+  <section class="mission">
+    <div class="wrap mission-in">
+      <div>
+        <p class="eyebrow light">Why it matters</p>
+        <h2>Potatoes have to be grown to survive</h2>
+      </div>
+      <div class="mission-body">
+        <p>There are around 9,000 potato varieties in the world — but a variety only endures if someone plants its tubers, year after year. You can save true seed in a freezer, but that seed grows into a <em>new</em> variety, not the mother. Clones must be kept living in the ground.</p>
+        <p>The project is an attempt to double the effort of Seed Savers Exchange: to duplicate a collection of rare potato tubers here in Kenosha, find which varieties thrive in home gardens and grow-bags, and record the traits and best kitchen use of each one.</p>
+        <a class="btn ghost" href="/about/">Read the full story →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: radial-gradient(1200px 500px at 80% -10%, var(--green-100), transparent), linear-gradient(180deg, var(--cream-200), var(--cream-100)); border-bottom: 1px solid var(--line); }
+  .hero-in { display: grid; grid-template-columns: 1.4fr 1fr; gap: 50px; align-items: center; padding: clamp(48px, 8vw, 92px) 0; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; margin: 6px 0 18px; }
+  .hero h1 em { color: var(--green-700); font-style: italic; }
+  .hero .lede { font-size: 1.2rem; color: var(--earth-700); max-width: 560px; margin: 0 0 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+  .stat strong { font-family: var(--serif); font-size: 2.3rem; color: var(--green-700); display: block; line-height: 1; }
+  .stat span { color: var(--ink-soft); font-size: 0.9rem; }
+
+  section.colors, section.featured { padding-top: 64px; }
+  .section-lede { max-width: 620px; color: var(--earth-700); margin: 0 0 26px; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: 0 0 10px; }
+
+  .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .color-card { display: grid; gap: 4px; padding: 22px; border-radius: var(--radius); text-decoration: none; color: var(--earth-900); border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow-sm); transition: transform .14s ease, box-shadow .14s ease; }
+  .color-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .color-card .dot { width: 22px; height: 22px; margin-bottom: 6px; }
+  .color-card strong { font-family: var(--serif); font-size: 1.2rem; }
+  .color-card em { color: var(--ink-soft); font-style: normal; font-size: 0.9rem; }
+  .color-card.white { background: linear-gradient(160deg, #fbf6e8, var(--paper)); }
+  .color-card.yellow { background: linear-gradient(160deg, #fdf3d3, var(--paper)); }
+  .color-card.red { background: linear-gradient(160deg, #f8e3df, var(--paper)); }
+  .color-card.blue { background: linear-gradient(160deg, #e4e6f3, var(--paper)); }
+
+  .feat-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 22px; }
+  .seeall { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; } }
+
+  .mission { margin-top: 80px; background: var(--earth-900); color: var(--cream-200); }
+  .mission-in { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; padding: 64px 0; }
+  .mission h2 { color: var(--cream-100); }
+  .eyebrow.light { color: var(--green-100); }
+  .mission-body p { color: color-mix(in srgb, var(--cream-200) 88%, transparent); font-size: 1.1rem; margin: 0 0 16px; }
+  .mission-body em { color: #fff; font-style: italic; }
+  .mission .btn.ghost { background: transparent; color: #fff; border-color: color-mix(in srgb, #fff 30%, transparent); margin-top: 6px; }
+  .mission .btn.ghost:hover { background: rgba(255,255,255,.08); }
+
+  @media (max-width: 860px) {
+    .hero-in, .mission-in { grid-template-columns: 1fr; gap: 32px; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

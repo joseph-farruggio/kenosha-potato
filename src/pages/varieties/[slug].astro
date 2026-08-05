@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ALL_VARIETIES, COLORS, SEASON_LABEL, HERITAGE_LABEL, isSeedSetter } from '../../lib/catalog.js';
+
+export function getStaticPaths() {
+  return ALL_VARIETIES.map((v, i) => ({
+    params: { slug: v.slug },
+    props: {
+      v,
+      prev: ALL_VARIETIES[(i - 1 + ALL_VARIETIES.length) % ALL_VARIETIES.length],
+      next: ALL_VARIETIES[(i + 1) % ALL_VARIETIES.length],
+    },
+  }));
+}
+
+const { v, prev, next } = Astro.props;
+const seed = isSeedSetter(v);
+const heritage = HERITAGE_LABEL(v.heritage);
+const color = COLORS[v.color];
+const facts = [
+  ['Flesh / skin color', color?.label],
+  ['Texture', v.texture ? v.texture[0].toUpperCase() + v.texture.slice(1) : null],
+  ['Shape', v.shape ? v.shape[0].toUpperCase() + v.shape.slice(1) : null],
+  ['Season', v.season ? SEASON_LABEL[v.season] : null],
+  ['Heritage', heritage],
+  ['Container habit', v.highSet ? 'Sets tubers high (good for bags)' : null],
+  ['Seed crowding', v.seedCrowd ? 'Tested for crowded containers' : null],
+  ['True seed (TPS)', seed ? 'Reported to set seed pods in SE Wisconsin' : null],
+].filter(([, val]) => val);
+const description = (v.description || '').split('\n\n').filter(Boolean);
+---
+<Base title={v.name} active="catalog" description={v.description || `${v.name} — a potato variety in the Kenosha Potato Project collection.`}>
+  <div class="wrap">
+    <nav class="crumb"><a href="/catalog/">← All varieties</a></nav>
+
+    <article class={`variety c-${v.color}`}>
+      <div class="hero">
+        <div class="photo">
+          {v.image ? (
+            <img src={`/images/varieties/${v.image}`} alt={`${v.name} potato`} width="250" height="250" />
+          ) : (
+            <div class="noimg"><span>{v.name.slice(0, 1)}</span><small>no photo on record</small></div>
+          )}
+        </div>
+        <div class="intro">
+          <div class="colorline"><span class={`dot ${v.color}`}></span>{color?.note}</div>
+          <h1>{v.name}</h1>
+          {v.synonyms?.length > 0 && (
+            <p class="syn">also known as {v.synonyms.join(', ')}</p>
+          )}
+          <div class="badges">
+            {heritage && <span class="tag heritage">{heritage}</span>}
+            {seed && <span class="tag tps">Sets true seed</span>}
+            {v.highSet && <span class="tag">High-set</span>}
+          </div>
+          {description.length > 0 ? (
+            <div class="desc">{description.map((p) => <p>{p}</p>)}</div>
+          ) : (
+            <p class="desc muted">No written description survives for this variety in the historical catalog — the traits below come from the collection's growing records.</p>
+          )}
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <section class="facts">
+          <h2>At a glance</h2>
+          <dl>
+            {facts.map(([k, val]) => (
+              <div><dt>{k}</dt><dd>{val}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <section class="notes">
+          {v.kitchenNotes && (
+            <div class="note-card kitchen">
+              <h2>In the kitchen</h2>
+              <p>{v.kitchenNotes}</p>
+            </div>
+          )}
+          <div class="note-card records">
+            <h2>Collection record</h2>
+            <dl>
+              {v.source && <div><dt>Seed source</dt><dd>{v.source}</dd></div>}
+              {v.grower && <div><dt>Local grower</dt><dd>{v.grower}</dd></div>}
+              {seed && <div><dt>True seed</dt><dd>See <a href="/growing-from-seed/">Growing from Seed</a></dd></div>}
+            </dl>
+            {!v.source && !v.grower && <p class="muted">No sourcing record on file.</p>}
+          </div>
+        </section>
+      </div>
+
+      <nav class="pager">
+        <a href={`/varieties/${prev.slug}/`}>
+          <small>Previous</small><span>{prev.name}</span>
+        </a>
+        <a href={`/varieties/${next.slug}/`} class="r">
+          <small>Next</small><span>{next.name}</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .crumb { padding: 22px 0 8px; }
+  .crumb a { font-weight: 600; text-decoration: none; color: var(--earth-700); }
+  .crumb a:hover { color: var(--green-700); }
+
+  .variety { --accent: var(--c-blue); }
+  .variety.c-white { --accent: var(--c-white-ink); }
+  .variety.c-yellow { --accent: var(--c-yellow-ink); }
+  .variety.c-red { --accent: var(--c-red-ink); }
+  .variety.c-blue { --accent: var(--c-blue-ink); }
+
+  .hero { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: start; padding-bottom: 34px; }
+  .photo { position: sticky; top: 90px; }
+  .photo img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); background: var(--paper); }
+  .noimg { aspect-ratio: 1; border-radius: var(--radius); display: grid; place-content: center; justify-items: center; gap: 8px; background: linear-gradient(135deg, var(--cream-300), var(--cream-200)); border: 1px solid var(--line); }
+  .noimg span { font-family: var(--serif); font-size: 5rem; color: var(--earth-300); }
+  .noimg small { color: var(--ink-soft); }
+
+  .colorline { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; font-size: 0.86rem; }
+  .colorline::first-letter { text-transform: uppercase; }
+  .intro h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 8px 0 6px; }
+  .syn { margin: 0 0 14px; color: var(--ink-soft); font-style: italic; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .desc { font-size: 1.1rem; color: var(--earth-700); }
+  .desc p { margin: 0 0 14px; }
+  .desc.muted, .muted { color: var(--ink-soft); }
+
+  .detail-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; padding: 30px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.15rem; margin: 0 0 14px; }
+  .facts dl, .records dl { margin: 0; display: grid; gap: 0; }
+  .facts dl > div, .records dl > div { display: grid; grid-template-columns: 145px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .facts dl > div:last-child, .records dl > div:last-child { border-bottom: 0; }
+  dt { color: var(--ink-soft); font-size: 0.9rem; }
+  dd { margin: 0; font-weight: 500; }
+
+  .notes { display: grid; gap: 18px; align-content: start; }
+  .note-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+  .note-card.kitchen { background: var(--green-100); border-color: color-mix(in srgb, var(--green-600) 22%, var(--line)); }
+  .note-card.kitchen p { margin: 0; color: var(--earth-900); }
+
+  .pager { display: flex; justify-content: space-between; gap: 14px; border-top: 1px solid var(--line); padding: 24px 0 10px; }
+  .pager a { display: grid; text-decoration: none; padding: 12px 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); max-width: 47%; }
+  .pager a:hover { border-color: var(--earth-300); background: var(--cream-200); }
+  .pager a.r { text-align: right; }
+  .pager small { color: var(--ink-soft); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .pager span { font-weight: 600; color: var(--earth-900); }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .photo { position: static; max-width: 320px; }
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+</style>

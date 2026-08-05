@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# generated debug artifact (rebuilt by `npm run extract`)
+src/data/images-manifest.json
+src/data/image-failures.json
+
+# os / editor
+.DS_Store
+*.log

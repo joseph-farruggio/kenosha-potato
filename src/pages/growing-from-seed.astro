@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { SEED_SETTERS } from '../lib/catalog.js';
+---
+<Base
+  title="Growing Potato from True Seed"
+  active="seed"
+  description="A guide to True Potato Seed (TPS): why potatoes grown from seed become new varieties, how to harvest and start the seed, and the cultivars that set seed pods in Southeastern Wisconsin."
+>
+  <article class="tps">
+    <header class="tps-hero">
+      <div class="wrap narrow">
+        <p class="eyebrow">The gamble &amp; the reward</p>
+        <h1>Growing potato from true seed</h1>
+        <p class="lede">Almost everyone grows potatoes by replanting tubers — cloning. But every potato flower can set a seed pod, and every seed inside is a brand-new variety. This is how new potatoes are born.</p>
+      </div>
+    </header>
+
+    <div class="wrap narrow body">
+      <p>The nature of the potato flower and seed is such that sexual pollination produces seed with very different features — even if no cross-pollination from another cultivar is allowed. That is exactly why farmers prefer to "clone" tubers rather than start vines from true seed (TPS). Starting vines from TPS is a gamble: there's no way to tell whether the tubers you dig at the end of the season will resemble the mother plant at all.</p>
+
+      <div class="pull">
+        <p>"Always let potato vines go to flower and develop fruit — eventually the seed will germinate and create <em>new</em> varieties."</p>
+        <cite>— the idea, after Michael Pollan's <em>The Botany of Desire</em></cite>
+      </div>
+
+      <h2>Not every cultivar will set seed for you</h2>
+      <p>According to Will Bonsall, the original Seed Savers Exchange potato-collection curator, whether a vine produces seed pods depends on soil quality, day length, and other factors we don't fully understand. In my experience, a cultivar that sets seed pods is telling you it's well suited to your garden — and one that never does may simply not belong in your region.</p>
+      <p>The pods look like small green cherry tomatoes and hold roughly 100–250 seeds each. In the kitchen, the seed is separated from the pulp in a bowl of water with a food processor: the good seed sinks, and is then dried and stored like tomato seed. A few weeks in the freezer helps push it through its natural dormancy.</p>
+
+      <h2>Starting the seed</h2>
+      <p>Once dormancy has passed, start TPS just as you would tomato seed in late winter or spring, and transplant the seedlings out after all danger of frost. With a greenhouse or grow-lights you can start much earlier — the tiny vines form miniature tubers ("tuberlets") that can then be planted out like ordinary seed potatoes.</p>
+      <p>If you start late, don't worry: seedlings transplanted to the garden as late as June have grown into large vines and produced excellent tubers. To produce a <em>lot</em> of seed pods, a potato vine can even be grafted onto a tomato rootstock — the roots set no tubers, so the plant pours its energy into flowers and fruit.</p>
+
+      <h2>Breeding &amp; naming new varieties</h2>
+      <p>Because of the potato's autotetraploid genetics, the chromosomes recombine into many possible combinations — so each of the ~250 seeds in a pod can be different. Grow many cultivars and allow cross-pollination (bees help — I keep hives), and you'll know the mother of a new cross but rarely the father. If one seedling gives you tubers worth keeping and multiplying, <strong>give it a new name.</strong> Re-offering a seed-grown tuber under the mother's name only creates confusion — the new cultivar is genuinely different.</p>
+
+      <section class="setters">
+        <h2>Cultivars that set true seed in SE Wisconsin</h2>
+        <p class="muted">These varieties have been reported to develop seed pods (TPS) here in Southeastern Wisconsin. The same cultivar in a different climate may never set seed. Linked names have a full catalog entry.</p>
+        <ul class="setter-list">
+          {SEED_SETTERS.map((s) => (
+            <li>
+              {s.inCatalog
+                ? <a href={`/varieties/${s.slug}/`}>{s.name}</a>
+                : <span>{s.name}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <aside class="callout">
+        <h2>Want to take part?</h2>
+        <p>True potato seed can be ordered through a membership with <a href="https://www.seedsavers.org/" rel="noopener">Seed Savers Exchange</a>. Growers across the USA, Canada and Europe cooperate through the project's network to trade seed and grow out the collection.</p>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .tps-hero { background: linear-gradient(180deg, var(--green-100), var(--cream-100)); border-bottom: 1px solid var(--line); padding: 50px 0 40px; }
+  .tps-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 14px; }
+  .tps-hero .lede { font-size: 1.2rem; color: var(--earth-700); margin: 0; }
+
+  .body { padding: 40px 0 20px; font-size: 1.13rem; color: var(--earth-700); }
+  .body p { margin: 0 0 20px; }
+  .body h2 { font-size: 1.6rem; color: var(--earth-900); margin: 40px 0 14px; }
+  .body em { font-style: italic; }
+  .body strong { color: var(--earth-900); }
+
+  .pull { border-left: 3px solid var(--green-600); background: var(--paper); padding: 20px 24px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 30px 0; box-shadow: var(--shadow-sm); }
+  .pull p { font-family: var(--serif); font-size: 1.35rem; color: var(--earth-900); margin: 0 0 8px; line-height: 1.35; }
+  .pull cite { color: var(--ink-soft); font-style: normal; font-size: 0.95rem; }
+
+  .setters { margin: 44px 0; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .setters h2 { margin-top: 0; }
+  .setters .muted { font-size: 1rem; }
+  .setter-list { list-style: none; padding: 0; margin: 18px 0 0; columns: 3; column-gap: 22px; }
+  .setter-list li { break-inside: avoid; padding: 5px 0; font-size: 1rem; border-bottom: 1px dashed var(--line); }
+  .setter-list a { text-decoration: none; font-weight: 600; }
+  .setter-list a:hover { text-decoration: underline; }
+  .setter-list span { color: var(--ink-soft); }
+
+  .callout { margin: 30px 0 10px; padding: 26px 28px; background: var(--earth-900); color: var(--cream-200); border-radius: var(--radius); }
+  .callout h2 { color: #fff; margin: 0 0 10px; font-size: 1.35rem; }
+  .callout p { margin: 0; color: color-mix(in srgb, var(--cream-200) 88%, transparent); }
+  .callout a { color: #fff; }
+
+  @media (max-width: 640px) { .setter-list { columns: 2; } }
+</style>
